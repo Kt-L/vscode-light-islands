@@ -2,3 +2,6 @@
 *.vsix
 node_modules/
 result/
+.islands_dark_first_run
+*.pre-islands-light
+*.pre-islands-dark

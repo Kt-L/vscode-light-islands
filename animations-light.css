@@ -1,0 +1,166 @@
+/* Islands Light — Living Glass (Light Edition)
+   Soft aurora light, calm motion, breathing panels on a paper canvas */
+
+/* ===== Animatable Custom Properties ===== */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ===== Keyframes ===== */
+
+/* Aurora: colored light traveling along panel borders */
+@keyframes islands-aurora {
+  to { --border-angle: 360deg; }
+}
+
+/* Activity bar: liquid drop funnels into the new divot */
+@keyframes islands-drop-morph {
+  0% {
+    transform: scaleX(0.45) scaleY(2);
+    opacity: 0;
+    border-radius: 35%;
+  }
+  20% {
+    opacity: 0.7;
+    border-radius: 40%;
+    transform: scaleX(0.5) scaleY(1.5);
+  }
+  50% {
+    transform: scaleX(1.2) scaleY(0.8);
+    opacity: 1;
+    border-radius: 50%;
+  }
+  70% { transform: scaleX(0.92) scaleY(1.08); }
+  85% { transform: scaleX(1.04) scaleY(0.96); }
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 1;
+    border-radius: 50%;
+  }
+}
+
+/* Soft breathing glow on active indicator (uses the brand blue at low alpha) */
+@keyframes islands-breathe {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(58,114,214,0)); }
+  50% { filter: drop-shadow(0 0 8px rgba(58,114,214,0.25)); }
+}
+
+/* Widget entrance — lift into place */
+@keyframes islands-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Notification entrance — slide + scale from right */
+@keyframes islands-notify {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
+/* =============================================================
+   AURORA BORDERS — Living Glass (Light)
+   On a paper background we use the brand blue at low alpha so the
+   light stays subtle rather than fluorescent.
+   ============================================================= */
+
+.part.sidebar::after,
+.part.editor::after,
+.part.auxiliarybar::after,
+.part.panel.bottom::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 1px !important;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0%,
+    transparent 20%,
+    rgba(58,114,214,0.28) 27%,
+    rgba(125,165,230,0.18) 33%,
+    rgba(58,114,214,0.10) 38%,
+    transparent 45%,
+    transparent 100%
+  ) !important;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  pointer-events: none !important;
+  z-index: 999 !important;
+  animation: islands-aurora 8s linear infinite !important;
+}
+
+/* Stagger panels so the light is out of phase */
+.part.editor::after {
+  animation-delay: -2s !important;
+}
+.part.auxiliarybar::after {
+  animation-delay: -4s !important;
+}
+.part.panel.bottom::after {
+  animation-delay: -6s !important;
+}
+
+
+/* =============================================================
+   ACTIVITY BAR — Liquid Motion
+   ============================================================= */
+
+.part.activitybar .action-item.checked .action-label {
+  animation:
+    islands-drop-morph 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    islands-breathe 4s ease-in-out 0.5s infinite !important;
+}
+
+.part.activitybar .action-item .action-label {
+  transition: filter 0.3s ease !important;
+}
+.part.activitybar .action-item:hover .action-label {
+  filter: drop-shadow(0 0 5px rgba(58,114,214,0.20)) !important;
+}
+
+
+/* =============================================================
+   WIDGET ENTRANCES
+   ============================================================= */
+
+.quick-input-widget {
+  animation: islands-emerge 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.notification-toast {
+  animation: islands-notify 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.monaco-dialog-box {
+  animation: islands-emerge 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.monaco-hover {
+  animation: islands-emerge 0.15s ease-out !important;
+}
+
+.editor-widget.suggest-widget {
+  animation: islands-emerge 0.12s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.notifications-center {
+  animation: islands-emerge 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}

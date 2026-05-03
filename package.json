@@ -1,9 +1,9 @@
 {
-  "name": "islands-dark",
-  "displayName": "Islands Dark",
-  "description": "A dark color theme inspired by JetBrains Islands Dark — deep backgrounds, warm syntax highlighting, and a clean modern aesthetic.",
-  "version": "0.0.2",
-  "publisher": "bwya77",
+  "name": "islands-light",
+  "displayName": "Islands Light",
+  "description": "Light counterpart of bwya77/vscode-dark-islands. Paper canvas, JetBrains-style syntax highlighting, optional glass UI via Custom UI Style.",
+  "version": "0.0.1",
+  "publisher": "local",
   "license": "MIT",
   "engines": {
     "vscode": "^1.60.0"
@@ -12,7 +12,7 @@
     "Themes"
   ],
   "keywords": [
-    "dark",
+    "light",
     "theme",
     "islands",
     "jetbrains",
@@ -25,6 +25,11 @@
   },
   "contributes": {
     "themes": [
+      {
+        "label": "Islands Light",
+        "uiTheme": "vs",
+        "path": "./themes/islands-light.json"
+      },
       {
         "label": "Islands Dark",
         "uiTheme": "vs-dark",

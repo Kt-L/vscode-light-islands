@@ -1,5 +1,20 @@
 # Changelog
 
+## Light fork 0.0.1 - [2026-05-03]
+
+### ADDED
+- `themes/islands-light.json` — full light color theme
+- `settings-light.json` — Custom UI Style overrides for a light canvas
+- `animations-light.css` — light-mode aurora / entrance animations
+- `install-light.sh` — install script that does not touch user settings
+- `merge-light-settings.py` — non-destructive settings.json merger
+- `package.json` now registers both `Islands Light` and `Islands Dark`
+- `NOTICE.md` documenting the fork delta
+
+---
+
+# Upstream changelog (bwya77/vscode-dark-islands)
+
 ## 0.0.2 - [2026-02-19]
 
 ### FIXED
